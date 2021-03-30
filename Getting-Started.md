@@ -1,6 +1,6 @@
 `C4Sharp` is a .net library for building C4 Diagrams. Learn what C4S is all about on our [homepage](https://github.com/8T4/c4sharp/wiki) or in the [tutorial](https://github.com/8T4/c4sharp/wiki/Tutorial).
 
-### Instalation
+### Installation
 This package is available through Nuget Packages: https://www.nuget.org/packages/C4Sharp
 
 | Package |  Version | Downloads |
