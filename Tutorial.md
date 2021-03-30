@@ -1,4 +1,4 @@
-### Diagram Elements
+### Creating basic structure
 
 C4S diagrams have a basic structure containing a Title, a set of [C4 structures]() and their [Relationships]().
 As shown in following code:
@@ -21,3 +21,7 @@ To save or to export (to png) your diagrams, you can use the PlantumlFile class.
 PlantumlFile.Save(diagram);
 PlantumlFile.Export(diagram);
 ```
+
+### C4 Elements
+
+Learn more about [C4 structures]() and their [Relationships]()
