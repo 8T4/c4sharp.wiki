@@ -20,7 +20,7 @@ the shapes is as follows:
 public static SoftwareSystem BankingSystem => new(
     alias: "BankingSystem",
     label: "Internet Banking System",
-    description: "Allows customers to view information about their bank accounts, and make payments."
+    description: "Allows customers to view information ..."
 );
 ```  
       
@@ -54,7 +54,7 @@ public static Container WebApp => new(
 public static Container Spa => new(
     alias: "Spa",
     type: ContainerType.Spa,
-    description: "Provides all the Internet banking functionality to cutomers via their web browser",
+    description: "Provides all the Internet banking ...",
     technology: "JavaScript, Angular"
 );
 ```  
