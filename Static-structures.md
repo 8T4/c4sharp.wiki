@@ -47,7 +47,7 @@ public static SoftwareSystem BankingSystem => new(
 public static Container WebApp => new(
     alias: "WebApp",
     type: ContainerType.WebApplication,
-    description: "Delivers the static content and the Internet banking SPA",
+    description: "Delivers the static content and the ...",
     technology: "C#, WebApi"
 );
 
