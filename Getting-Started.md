@@ -48,4 +48,4 @@ PlantumlFile.Save(diagram);
 PlantumlFile.Export(diagram);
 ```
 
-*The files PUML and PNG will be create on path '[current directory]/c4/diagram.png'*
+**The files PUML and PNG will be create on path '[current directory]/c4/diagram.png'**
