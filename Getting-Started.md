@@ -24,3 +24,21 @@ You need these things to run C4Sharp:
 - [.NET Standard 2.1](https://docs.microsoft.com/pt-br/dotnet/standard/net-standard)
 - [Java](https://www.java.com/en/download/)
 - [Graphviz](https://plantuml.com/graphviz-dot) 
+
+### Creating basic structure
+
+C4S diagrams have a basic structure containing a Title, a set of [C4 structures]() and their [Relationships]().
+As shown in following code:
+
+```c#
+var diagram = new <Diagram Type>
+{
+    Title = "...",
+    Structures = new Structure[] { },
+    Relationships = new Relationship[]{ }
+};
+
+```
+
+### Saving Diagrama
+To save or to export (to png) your diagrams, you can use the PlantumlFile class.
