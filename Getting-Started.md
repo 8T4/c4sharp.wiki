@@ -47,3 +47,5 @@ For saving or to exporting (to png) your diagrams, you can use the PlantumlFile 
 PlantumlFile.Save(diagram);
 PlantumlFile.Export(diagram);
 ```
+
+*The files PUML and PNG will be create on path '[current directory]/c4/diagram.png'*
