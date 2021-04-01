@@ -7,3 +7,5 @@
     - [Software System](https://github.com/8T4/c4sharp/wiki/Static-structures#software-system)
     - [Container](https://github.com/8T4/c4sharp/wiki/Static-structures#container)
     - [Component](https://github.com/8T4/c4sharp/wiki/Static-structures#component)
+  - [Relationships]()
+  
