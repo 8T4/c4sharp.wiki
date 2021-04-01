@@ -9,11 +9,11 @@ the shapes is as follows:
 <table>
    <thead>
      <td width=250>Notation</td>
-     <td>Description</td>
+     <td>Example</td>
    <thead>
    <tbody>
       <tr>
-        <td><img src='https://c4model.com/img/notation-software-system.png' width=250></td>
+        <td width=250><img src='https://c4model.com/img/notation-software-system.png' width=250></td>
         <td>
 
 ```c#
@@ -36,11 +36,11 @@ public static SoftwareSystem BankingSystem => new(
 <table>
    <thead>
      <td width=250>Notation</td>
-     <td>Description</td>
+     <td>Example</td>
    <thead>
    <tbody>
       <tr>
-        <td><img src='https://c4model.com/img/notation-container.png' width=250></td>
+        <td width=250><img src='https://c4model.com/img/notation-container.png' width=250></td>
         <td>
 
 ```c#
