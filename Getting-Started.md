@@ -41,4 +41,9 @@ var diagram = new <Diagram Type>
 ```
 
 ### Saving Diagrama
-To save or to export (to png) your diagrams, you can use the PlantumlFile class.
+For saving or to exporting (to png) your diagrams, you can use the PlantumlFile class.
+
+```c#
+PlantumlFile.Save(diagram);
+PlantumlFile.Export(diagram);
+```
