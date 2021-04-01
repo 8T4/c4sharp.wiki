@@ -1,6 +1,7 @@
 - [Getting Started](https://github.com/8T4/c4sharp/wiki/Getting-Started)  
   - [Installation](https://github.com/8T4/c4sharp/wiki/Getting-Started#instalation)  
   - [Dependencies](https://github.com/8T4/c4sharp/wiki/Getting-Started#dependencies)
+  - [Saving Diagrams](https://github.com/8T4/c4sharp/wiki/Getting-Started#saving-diagrama)
 - Tutorial
   - [Static Structures](https://github.com/8T4/c4sharp/wiki/Static-structures)
     - [Person](https://github.com/8T4/c4sharp/wiki/Static-structures#person)
