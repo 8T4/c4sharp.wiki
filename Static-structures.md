@@ -2,6 +2,35 @@
 In C4S the static structures represents the [C4 model notation](https://c4model.com/#Notation). It's use some attributes to draw
 the shapes is as follows:
 
+### Person
+
+> A person represents one of the human users of your software system (e.g. actors, roles, personas, etc)
+
+<table>
+   <thead>
+     <td width=250>Notation</td>
+     <td>Example</td>
+   <thead>
+   <tbody>
+      <tr>
+        <td width=250><img src='https://c4model.com/img/notation-person.png' width=250></td>
+        <td>
+
+```c#
+public static Person Customer => new(
+    alias: "customer",
+    label: "Personal Banking Customer",
+    description: "..."
+);
+```  
+      
+</td>
+      </tr>
+   </tbody>
+</table>
+
+
+
 ### Software System
 
 > A software system is the highest level of abstraction and describes something that delivers value to its users, whether they are human or not. This includes the software system you are modelling, and the other software systems upon which your software system depends (or vice versa). In many cases, a software system is "owned by" a single software development team.
@@ -20,7 +49,7 @@ the shapes is as follows:
 public static SoftwareSystem BankingSystem => new(
     alias: "BankingSystem",
     label: "Internet Banking System",
-    description: "Allows customers to view information ..."
+    description: "..."
 );
 ```  
       
@@ -47,14 +76,14 @@ public static SoftwareSystem BankingSystem => new(
 public static Container WebApp => new(
     alias: "WebApp",
     type: ContainerType.WebApplication,
-    description: "Delivers the static content and the ...",
+    description: "...",
     technology: "C#, WebApi"
 );
 
 public static Container Spa => new(
     alias: "Spa",
     type: ContainerType.Spa,
-    description: "Provides all the Internet banking ...",
+    description: "...",
     technology: "JavaScript, Angular"
 );
 ```  
@@ -67,4 +96,33 @@ public static Container Spa => new(
 
 
 
-<img src='https://c4model.com/img/notation-person.png' width=250>
+### Component
+
+> The word "component" is a hugely overloaded term in the software development industry, but in this context a component is a grouping of related functionality encapsulated behind a well-defined interface. If you're using a language like Java or C#, the simplest way to think of a component is that it's a collection of implementation classes behind an interface. Aspects such as how those components are packaged (e.g. one component vs many components per JAR file, DLL, shared library, etc) is a separate and orthogonal concern. An important point to note here is that all components inside a container typically execute in the same process space. In the C4 model, components are not separately deployable units.
+
+<table>
+   <thead>
+     <td width=250>Notation</td>
+     <td>Example</td>
+   <thead>
+   <tbody>
+      <tr>
+        <td width=250><img src='https://c4model.com/img/notation-component.png' width=250></td>
+        <td>
+
+```c#
+public static Component Sign => new(
+    alias: "sign",
+    label: "Sign In Controller",
+    description: "...",
+    technology: "MVC Rest Controller"
+);
+```  
+      
+</td>
+      </tr>
+   </tbody>
+</table>
+
+## Learn More
+To see other structures examples see the [sample file](https://github.com/8T4/c4sharp/blob/main/tests/C4Sharp.Tests/C4Model/Fixtures.cs)
