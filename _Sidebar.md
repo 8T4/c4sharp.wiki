@@ -1,4 +1,9 @@
 - [Getting Started](https://github.com/8T4/c4sharp/wiki/Getting-Started)  
   - [Installation](https://github.com/8T4/c4sharp/wiki/Getting-Started#instalation)  
   - [Dependencies](https://github.com/8T4/c4sharp/wiki/Getting-Started#dependencies)  
-- [Tutorial](https://github.com/8T4/c4sharp/wiki/Tutorial)
+- Tutorial
+  - [Static Structures](https://github.com/8T4/c4sharp/wiki/Static-structures)
+    - [Person](https://github.com/8T4/c4sharp/wiki/Static-structures#person)
+    - [Software System](https://github.com/8T4/c4sharp/wiki/Static-structures#software-system)
+    - [Container](https://github.com/8T4/c4sharp/wiki/Static-structures#container)
+    - [Component](https://github.com/8T4/c4sharp/wiki/Static-structures#component)
