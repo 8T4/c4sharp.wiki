@@ -13,31 +13,33 @@
 In `C4S` you should use operators to specify the direction of relationship. For this, just compare C4 Structures using `>, <, >=`: 
 
 ### Forward relationship
-Forward relationship with label and description
+* Forward relationship with label and description
 
 ```c#
 (Customer > WebApp)["Uses", "HTTPS"]
 ```
 
 ### Back relationship
-Back relationship with label
+* Back relationship with label
 
 ```c#
 (Customer < MailSystem)["Sends e-mails to"]
 ```
 
-
-### forward relationship with label and description
-
+### Bidirectional relationship
+* Back relationship with label and description
 
 ```c#
-//forward relationship with label and description
-(Customer > WebApp)["Uses", "HTTPS"]
-
-//back relationship with label
-(Customer < MailSystem)["Sends e-mails to"]
-
-//bi-direcional relationship 
 (SqlDatabase >= BackendApi)["Uses", "async, JSON/HTTPS"]
-//
+```
+
+### Positions
+* It's forces the position between elements
+
+```c#
+(BackendApi > BankingSystem)["Uses", "sync/async, XML/HTTPS"][Position.Down]
+(BackendApi > BankingSystem)["Uses", "sync/async, XML/HTTPS"][Position.Up]
+(BackendApi > BankingSystem)["Uses", "sync/async, XML/HTTPS"][Position.Left]
+(BackendApi > BankingSystem)["Uses", "sync/async, XML/HTTPS"][Position.Right]
+(BackendApi > BankingSystem)["Uses", "sync/async, XML/HTTPS"][Position.Neighbor]
 ```
