@@ -41,11 +41,24 @@ var diagram = new <Diagram Type>
 ```
 
 ### Saving Diagrama
-For saving or to exporting (to png) your diagrams, you can use the PlantumlFile class.
+For saving your diagram as a PUML:
 
 ```c#
+//Sync
 PlantumlFile.Save(diagram);
+PlantumlFile.Save(diagram, [output path]);
+
+//Async
+PlantumlFile.SaveAsync(diagram);
+PlantumlFile.SaveAsync(diagram, [output path]);
+```
+
+For saving your diagram as a PUML and PNG file:
+
+```c#
 PlantumlFile.Export(diagram);
+PlantumlFile.Export(diagram, [output path]);
+PlantumlFile.Export(diagram, [output path], [Plantuml Session]);
 ```
 
 **The files PUML and PNG will be create on path '[current directory]/c4/diagram.png'**
