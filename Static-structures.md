@@ -124,5 +124,41 @@ public static Component Sign => new(
    </tbody>
 </table>
 
+## Containers Type
+
+```c#
+
+public enum ContainerType
+{
+    [Description("Mobile app")]
+    Mobile,
+    [Description("Server-side web applicatio
+    WebApplication,
+    [Description("Server-side console applic
+    ServerConsole,
+    [Description("Client-side desktop applic
+    ClientDesktop,
+    [Description("Serverless function")]
+    ServerlessFunction,
+    [Description("Blob or content store")]
+    Blob,
+    [Description("File sytem")]
+    FileSystem,
+    [Description("Shell script")]
+    ShellScript,
+    [Description("SPA")]
+    Spa,
+    [Description("API")]
+    Api,
+    [Description("Queue")]
+    Queue,
+    [Description("Database")]
+    Database,
+    [Description("")]
+    None
+}
+  
+```
+
 ## Learn More
 To see other structures examples see the [sample file](https://github.com/8T4/c4sharp/blob/main/tests/C4Sharp.Tests/C4Model/Fixtures.cs)
