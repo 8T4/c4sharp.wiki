@@ -44,11 +44,10 @@ var diagram = new <Diagram Type>
 For saving your diagram as a PUML:
 
 ```c#
-//Sync
+
 PlantumlFile.Save(diagram);
 PlantumlFile.Save(diagram, [output path]);
 
-//Async
 PlantumlFile.SaveAsync(diagram);
 PlantumlFile.SaveAsync(diagram, [output path]);
 ```
@@ -58,7 +57,13 @@ For saving your diagram as a PUML and PNG file:
 ```c#
 PlantumlFile.Export(diagram);
 PlantumlFile.Export(diagram, [output path]);
+PlantumlFile.Export(diagram, [Plantuml Session]);
 PlantumlFile.Export(diagram, [output path], [Plantuml Session]);
+
+PlantumlFile.ExportAsync(diagram);
+PlantumlFile.ExportAsync(diagram, [output path]);
+PlantumlFile.ExportAsync(diagram, [Plantuml Session]);
+PlantumlFile.ExportAsync(diagram, [output path], [Plantuml Session]);
 ```
 
-**The files PUML and PNG will be create on path '[current directory]/c4/diagram.png'**
+**By Default the files PUML and PNG will be create on path '[current directory]/c4/diagram.png'**
