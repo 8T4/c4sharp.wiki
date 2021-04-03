@@ -14,8 +14,8 @@
     - [Bidirectional relationship](https://github.com/8T4/c4sharp/wiki/Relationships#bidirectional-relationship) 
     - [Positions](https://github.com/8T4/c4sharp/wiki/Relationships#positions) 
 - Samples  
-  - [Context Diagram](https://github.com/8T4/c4sharp/blob/main/tests/C4Sharp.Tests/C4Model/Samples/ContextDiagramTest.cs)
-  - [Container Diagram](https://github.com/8T4/c4sharp/blob/main/tests/C4Sharp.Tests/C4Model/Samples/ContainerDiagramTest.cs)
-  - [Component Diagram](https://github.com/8T4/c4sharp/blob/main/tests/C4Sharp.Tests/C4Model/Samples/ComponentDiagramTest.cs)
-  - [Deployment Diagram](https://github.com/8T4/c4sharp/blob/main/tests/C4Sharp.Tests/C4Model/Samples/DeploymentDiagramTest.cs)
+  - [Context Diagram](https://github.com/8T4/c4sharp/blob/bdf04b02e07e3863292bfe40510d60f053ccb64f/tests/C4Sharp.Tests/C4Model/DiagramFixture.cs#L22)
+  - [Container Diagram](https://github.com/8T4/c4sharp/blob/bdf04b02e07e3863292bfe40510d60f053ccb64f/tests/C4Sharp.Tests/C4Model/DiagramFixture.cs#L44)
+  - [Component Diagram](https://github.com/8T4/c4sharp/blob/bdf04b02e07e3863292bfe40510d60f053ccb64f/tests/C4Sharp.Tests/C4Model/DiagramFixture.cs#L86)
+  - [Deployment Diagram](https://github.com/8T4/c4sharp/blob/bdf04b02e07e3863292bfe40510d60f053ccb64f/tests/C4Sharp.Tests/C4Model/DiagramFixture.cs#L127)
   
