@@ -66,4 +66,30 @@ PlantumlFile.ExportAsync(diagram, [Plantuml Session]);
 PlantumlFile.ExportAsync(diagram, [output path], [Plantuml Session]);
 ```
 
+Export in batch
+
+```c#
+var diagrams = new Diagram[]
+{
+    DiagramFixture.BuildContextDiagram(),
+    DiagramFixture.BuildContainerDiagram(),
+    DiagramFixture.BuildComponentDiagram(),
+    DiagramFixture.BuildDeploymentDiagram()
+};
+
+using (var session = new PlantumlSession())
+{
+    PlantumlFile.Export(diagrams, session);
+}
+```
+
+Export with authentication
+
+```c#
+using (var session = new PlantumlSession("username", "password"))
+{
+    PlantumlFile.Export(diagrams, session);
+}
+```
+
 **By Default the files PUML and PNG will be create on path '[current directory]/c4/diagram.png'**
