@@ -1,6 +1,6 @@
 ## Notations
-In C4S the static structures represents the [C4 model notation](https://c4model.com/#Notation). It's use some attributes to draw
-the shapes is as follows:
+In C4S the static structures represent the [C4 model notation](https://c4model.com/#Notation). It uses some attributes to draw
+the shapes are as follows:
 
 ### Person
 
@@ -33,7 +33,7 @@ public static Person Customer => new(
 
 ### Software System
 
-> A software system is the highest level of abstraction and describes something that delivers value to its users, whether they are human or not. This includes the software system you are modelling, and the other software systems upon which your software system depends (or vice versa). In many cases, a software system is "owned by" a single software development team.
+> A software system is the highest level of abstraction and describes something that delivers value to its users, whether they are human or not. This includes the software system you are modeling, and the other software systems upon which your software system depends (or vice versa). In many cases, a software system is "owned by" a single software development team.
 
 <table>
    <thead>
@@ -93,6 +93,16 @@ public static Container Spa => new(
    </tbody>
 </table>
 
+#### Using Instances
+
+If you need to use instances of a container, just put `[id of instance]` like this:
+
+```c#
+
+(Containers.BackendApi > Containers.OracleDatabase[1])["Writes to", "JDBC"],
+(Containers.BackendApi < Containers.OracleDatabase[2])["Reads from", "JDBC"],
+
+```
 
 #### Containers Type
 
@@ -145,7 +155,7 @@ public enum ContainerType
 
 ### Component
 
-> The word "component" is a hugely overloaded term in the software development industry, but in this context a component is a grouping of related functionality encapsulated behind a well-defined interface. If you're using a language like Java or C#, the simplest way to think of a component is that it's a collection of implementation classes behind an interface. Aspects such as how those components are packaged (e.g. one component vs many components per JAR file, DLL, shared library, etc) is a separate and orthogonal concern. An important point to note here is that all components inside a container typically execute in the same process space. In the C4 model, components are not separately deployable units.
+> The word "component" is a hugely overloaded term in the software development industry, but in this context, a component is a grouping of related functionality encapsulated behind a well-defined interface. If you're using a language like Java or C#, the simplest way to think of a component is that it's a collection of implementation classes behind an interface. Aspects such as how those components are packaged (e.g. one component vs many components per JAR file, DLL, shared library, etc) are separate and orthogonal concerns. An important point to note here is that all components inside a container typically execute in the same process space. In the C4 model, components are not separately deployable units.
 
 <table>
    <thead>
