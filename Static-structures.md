@@ -17,11 +17,11 @@ the shapes are as follows:
         <td>
 
 ```c#
-public static Person Customer => new(
-    alias: "customer",
-    label: "Personal Banking Customer",
-    description: "..."
-);
+public static Person Customer => new Person("customer", "Personal Banking Customer")
+{
+    Description = "A customer of the bank, with personal bank accounts.",
+    Boundary = Boundary.External
+};
 ```  
       
 </td>
@@ -46,11 +46,10 @@ public static Person Customer => new(
         <td>
 
 ```c#
-public static SoftwareSystem BankingSystem => new(
-    alias: "BankingSystem",
-    label: "Internet Banking System",
-    description: "..."
-);
+public static SoftwareSystem System => new SoftwareSystem("BankingSystem", "Internet Banking System")
+{
+    Description = "Allows customers to view information about their bank accounts, and make payments."
+};
 ```  
       
 </td>
@@ -73,19 +72,12 @@ public static SoftwareSystem BankingSystem => new(
         <td>
 
 ```c#
-public static Container WebApp => new(
-    alias: "WebApp",
-    type: ContainerType.WebApplication,
-    description: "...",
-    technology: "C#, WebApi"
-);
-
-public static Container Spa => new(
-    alias: "Spa",
-    type: ContainerType.Spa,
-    description: "...",
-    technology: "JavaScript, Angular"
-);
+public static Container BackendApi => new Container("BackendApi", "BackendApi")
+{
+    ContainerType = ContainerType.Api,
+    Description = "Provides Internet banking functionality via API.",
+    Technology = "Dotnet, Docker Container"
+};
 ```  
       
 </td>
@@ -168,12 +160,11 @@ public enum ContainerType
         <td>
 
 ```c#
-public static Component Sign => new(
-    alias: "sign",
-    label: "Sign In Controller",
-    description: "...",
-    technology: "MVC Rest Controller"
-);
+public static Component Controller => new Component("sign", "Sign In Controller")
+{
+    Description = "Allows users to sign in to the internet banking system",
+    Technology = "MVC Rest Controller",
+};
 ```  
 </td>
       </tr>
