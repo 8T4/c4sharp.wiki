@@ -21,75 +21,89 @@ dotnet add package C4Sharp
 ### Dependencies
 
 You need these things to run C4Sharp:
-- [.NET Standard 2.1](https://docs.microsoft.com/pt-br/dotnet/standard/net-standard)
+- [.NET Standard 50+](https://dotnet.microsoft.com/download/dotnet)
 - [Java](https://www.java.com/en/download/)
-- [Graphviz](https://plantuml.com/graphviz-dot) 
+
 
 ### Creating basic structure
 
-C4S diagrams have a basic structure containing a Title, a set of [C4 structures]() and their [Relationships]().
+C4S diagrams have a basic structure containing a Title, a set of [C4 structures](https://github.com/8T4/c4sharp/wiki/Static-structures) and their [Relationships](https://github.com/8T4/c4sharp/wiki/Relationships).
 As shown in following code:
 
 ```c#
-var diagram = new <Diagram Type>
+
+//Person
+public static Person Customer => new Person("customer", "Personal Banking Customer")
 {
-    Title = "...",
-    Structures = new Structure[] { },
-    Relationships = new Relationship[]{ }
+    Description = "..."
+};
+
+// Systems
+public static SoftwareSystem BankingSystem => new SoftwareSystem("BankingSystem", "Internet Banking System")
+{
+    Description = "..."
+};
+
+public static SoftwareSystem Mainframe => new SoftwareSystem("Mainframe", "Mainframe Banking System")
+{
+    Description = "...",
+    Boundary = Boundary.External
+};
+
+public static SoftwareSystem MailSystem => new SoftwareSystem("MailSystem", "E-mail system")
+{
+    Description = "...",
+    Boundary = Boundary.External
+};
+
+
+var diagram = new ContextDiagram
+{
+    Title = "System Context diagram for Internet Banking System",
+    Structures = new Structure[]
+    {
+        Customer,
+        BankingSystem,
+        Mainframe,
+        MailSystem
+    },
+    Relationships = new []
+    {
+        (Customer > BankingSystem),
+        (Customer < MailSystem)["Sends e-mails to"],
+        (BankingSystem > MailSystem)["Sends e-mails", "SMTP"][Neighbor],
+        (BankingSystem > Mainframe),
+    }
 };
 
 ```
 
 ### Saving Diagrama
-For saving your diagram as a PUML:
+For saving your diagram:
 
 ```c#
 
-PlantumlFile.Save(diagram);
-PlantumlFile.Save(diagram, [output path]);
-
-PlantumlFile.SaveAsync(diagram);
-PlantumlFile.SaveAsync(diagram, [output path]);
-```
-
-For saving your diagram as a PUML and PNG file:
-
-```c#
-PlantumlFile.Export(diagram);
-PlantumlFile.Export(diagram, [output path]);
-PlantumlFile.Export(diagram, [Plantuml Session]);
-PlantumlFile.Export(diagram, [output path], [Plantuml Session]);
-
-PlantumlFile.ExportAsync(diagram);
-PlantumlFile.ExportAsync(diagram, [output path]);
-PlantumlFile.ExportAsync(diagram, [Plantuml Session]);
-PlantumlFile.ExportAsync(diagram, [output path], [Plantuml Session]);
-```
-
-Export in batch
-
-```c#
-var diagrams = new Diagram[]
+private static void Main()
 {
-    DiagramFixture.BuildContextDiagram(),
-    DiagramFixture.BuildContainerDiagram(),
-    DiagramFixture.BuildComponentDiagram(),
-    DiagramFixture.BuildDeploymentDiagram()
-};
+    var diagrams = new Diagram[]
+    {
+        new ContextDiagram { ... },
+        new ContainerDiagram { ... },
+        new ComponentDiagram { ... },
+        new DeploymentDiagram { ... },
+        new EnterpriseDiagram { ... },
+    };
 
-using (var session = new PlantumlSession())
-{
-    PlantumlFile.Export(diagrams, session);
+    new PlantumlSession()
+        .UseDiagramImageBuilder() // To generate PNG Files
+        .UseDiagramSvgImageBuilder() // To generate SVG Files
+        .UseStandardLibraryBaseUrl() // To use C4-Planguml Library from their github
+        .Export(diagrams);
 }
 ```
 
-Export with authentication
+the result shoul be:
 
-```c#
-using (var session = new PlantumlSession("username", "password"))
-{
-    PlantumlFile.Export(diagrams, session);
-}
-```
+<img width="637" alt="Screen Shot 2021-11-17 at 21 07 33" src="https://user-images.githubusercontent.com/357114/142302080-4a561534-9ab4-47ff-8251-4be73661900f.png">
 
-**By Default the files PUML and PNG will be create on path '[current directory]/c4/diagram.png'**
+The resource files are saved separately from your diagram files into `.c4s` folder. See more in our [sample code](https://github.com/8T4/c4sharp/tree/main/samples/C4Sharp.Sample)
